@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invoice Extractor Comparator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a18; min-height: 100vh; }
+
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #666; margin-bottom: 2rem; }
+
+  .card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .card-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #888; margin-bottom: 14px; }
+
+  .endpoint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 700px) { .endpoint-grid, .results-grid { grid-template-columns: 1fr !important; } }
+
+  .ep-block label { font-size: 12px; color: #555; display: block; margin-bottom: 4px; }
+  .ep-block input { width: 100%; font-size: 13px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a18; outline: none; }
+  .ep-block input:focus { border-color: #888; background: #fff; }
+
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; margin-bottom: 6px; }
+  .tag-pypdf   { background: #dbeafe; color: #1e40af; }
+  .tag-docling { background: #dcfce7; color: #166534; }
+  .tag-langExtract    { background: #ede9fe; color: #5b21b6; }
+
+  .drop-zone { border: 2px dashed #ccc; border-radius: 10px; padding: 2.5rem; text-align: center; cursor: pointer; background: #fafaf8; transition: border-color 0.15s, background 0.15s; margin-bottom: 1rem; }
+  .drop-zone:hover { border-color: #888; background: #f5f5f3; }
+  .drop-zone.has-file { border-style: solid; border-color: #3b82f6; background: #eff6ff; }
+  .drop-icon { font-size: 28px; margin-bottom: 8px; }
+  .drop-label { font-size: 14px; color: #666; }
+  .drop-label strong { color: #1a1a18; }
+
+  .run-btn { width: 100%; padding: 11px; font-size: 15px; font-weight: 600; border-radius: 8px; background: #1a1a18; color: #fff; border: none; cursor: pointer; transition: opacity 0.15s; }
+  .run-btn:hover:not(:disabled) { opacity: 0.85; }
+  .run-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
+
+  .result-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1rem; }
+  .result-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .result-title { font-size: 13px; font-weight: 500; color: #555; margin-top: 2px; }
+  .status-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .s-pending { background: #f0f0ee; color: #888; }
+  .s-loading { background: #fef9c3; color: #854d0e; }
+  .s-success { background: #dcfce7; color: #166534; }
+  .s-error   { background: #fee2e2; color: #991b1b; }
+  .latency { font-size: 11px; color: #aaa; text-align: right; margin-top: 3px; }
+
+  .result-body { font-size: 12px; font-family: 'Menlo', 'Consolas', monospace; background: #f9f9f7; border: 1px solid #e5e5e3; border-radius: 8px; padding: 10px; min-height: 180px; max-height: 340px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; color: #1a1a18; }
+
+  .compare-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .compare-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; padding: 8px 12px; background: #f5f5f3; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #666; }
+  thead th:first-child { border-radius: 8px 0 0 8px; }
+  thead th:last-child { border-radius: 0 8px 8px 0; }
+  tbody td { padding: 9px 12px; border-top: 1px solid #f0f0ee; vertical-align: top; }
+  tbody tr:hover td { background: #fafaf8; }
+  .match { color: #166534; font-weight: 600; }
+  .diff   { color: #991b1b; font-weight: 600; }
+  .empty  { color: #aaa; font-style: italic; }
+  .field-key { font-family: monospace; font-size: 12px; }
+
+  .toolbar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 12px; }
+  .export-btn { font-size: 13px; padding: 7px 16px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #1a1a18; cursor: pointer; font-weight: 500; }
+  .export-btn:hover { background: #f5f5f3; }
+
+  .spinner { display: inline-block; width: 11px; height: 11px; border: 2px solid #fde68a; border-top-color: #854d0e; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 4px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hidden { display: none; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .metric { background: #f9f9f7; border: 1px solid #e5e5e3; border-radius: 8px; padding: 12px; text-align: center; }
+  .metric-val { font-size: 22px; font-weight: 600; }
+  .metric-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+  .method-row-header { display: flex; align-items: center; gap: 6px; }
+
+  /* CORS help box */
+  .cors-hint { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #78350f; margin-bottom: 1rem; }
+  .cors-hint strong { font-weight: 600; }
+  .cors-hint code { background: #fef3c7; border-radius: 4px; padding: 1px 5px; font-family: monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Invoice extractor comparator</h1>
+  <p class="sub">Test pypdf, docling, and langExtract with the same PDF — side-by-side results &amp; field diff.</p>
+
+  <div class="cors-hint">
+    <strong>Running locally?</strong> Make sure CORS is enabled on your endpoints. For FastAPI add:
+    <code>from fastapi.middleware.cors import CORSMiddleware</code> and allow <code>*</code> origins, or run this file via a local server (<code>python -m http.server</code>).
+  </div>
+
+  <!-- Config -->
+  <div class="card">
+    <div class="card-title">Endpoint configuration</div>
+    <div class="endpoint-grid">
+      <div class="ep-block">
+        <span class="tag tag-pypdf">pypdf</span>
+        <label>URL</label>
+        <input id="url-pypdf" type="text" placeholder="http://localhost:8001/extract" />
+      </div>
+      <div class="ep-block">
+        <span class="tag tag-docling">docling</span>
+        <label>URL</label>
+        <input id="url-docling" type="text" placeholder="http://localhost:8002/extract" />
+      </div>
+      <div class="ep-block">
+        <span class="tag tag-langExtract">langExtract</span>
+        <label>URL</label>
+        <input id="url-langExtract" type="text" placeholder="http://localhost:8003/extract" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload -->
+  <div class="card">
+    <div class="card-title">PDF invoice</div>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="drop-icon">📄</div>
+      <div class="drop-label" id="dropLabel"><strong>Click to upload</strong> or drag &amp; drop a PDF invoice</div>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf" style="display:none" />
+
+    <!-- Optional: field names hint -->
+    <details style="margin-bottom: 14px; font-size: 13px;">
+      <summary style="cursor:pointer; color: #555; font-weight:500; margin-bottom: 6px;">Advanced: custom field name (optional)</summary>
+      <div style="margin-top: 8px;">
+        <label style="font-size:12px; color:#555;">Form field name for file upload</label>
+        <input id="fieldName" type="text" value="file" style="width:200px; margin-left:8px; font-size:13px; padding:6px 10px; border:1px solid #ddd; border-radius:8px;" />
+      </div>
+    </details>
+
+    <button class="run-btn" id="runBtn" disabled onclick="runTests()">Run all 3 endpoints</button>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsSection" class="hidden">
+    <!-- Summary metrics -->
+    <div class="summary-grid" id="summaryGrid">
+      <div class="metric"><div class="metric-val" id="m-success">—</div><div class="metric-label">Successful</div></div>
+      <div class="metric"><div class="metric-val" id="m-fastest">—</div><div class="metric-label">Fastest</div></div>
+      <div class="metric"><div class="metric-val" id="m-fields">—</div><div class="metric-label">Fields found</div></div>
+      <div class="metric"><div class="metric-val" id="m-matches">—</div><div class="metric-label">Matching fields</div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="export-btn" onclick="exportJSON()">⬇ Export JSON</button>
+      <button class="export-btn" onclick="exportMarkdown()">⬇ Export report (MD)</button>
+      <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+
+    <!-- Raw responses -->
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <span class="tag tag-pypdf">pypdf</span>
+            <div class="result-title">Raw response</div>
+          </div>
+          <div>
+            <span class="status-badge s-pending" id="status-pypdf">Pending</span>
+            <div class="latency" id="latency-pypdf"></div>
+          </div>
+        </div>
+        <div class="result-body" id="body-pypdf">—</div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <span class="tag tag-docling">docling</span>
+            <div class="result-title">Raw response</div>
+          </div>
+          <div>
+            <span class="status-badge s-pending" id="status-docling">Pending</span>
+            <div class="latency" id="latency-docling"></div>
+          </div>
+        </div>
+        <div class="result-body" id="body-docling">—</div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <span class="tag tag-langExtract">langExtract</span>
+            <div class="result-title">Raw response</div>
+          </div>
+          <div>
+            <span class="status-badge s-pending" id="status-langExtract">Pending</span>
+            <div class="latency" id="latency-langExtract"></div>
+          </div>
+        </div>
+        <div class="result-body" id="body-langExtract">—</div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="compare-card">
+      <h3>Field-by-field comparison</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th><span class="tag tag-pypdf" style="margin:0">pypdf</span></th>
+              <th><span class="tag tag-docling" style="margin:0">docling</span></th>
+              <th><span class="tag tag-langExtract" style="margin:0">langExtract</span></th>
+              <th>Match?</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><td colspan="5" style="text-align:center; color:#aaa; padding:2rem;">Run the test to see comparison</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let pdfFile = null;
+let results = { pypdf: null, docling: null, langExtract: null };
+let latencies = { pypdf: null, docling: null, langExtract: null };
+
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const runBtn = document.getElementById('runBtn');
+
+fileInput.addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0]); });
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = '#3b82f6'; });
+dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = ''; });
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.style.borderColor = '';
+  const f = e.dataTransfer.files[0];
+  if (f && f.type === 'application/pdf') setFile(f);
+  else alert('Please drop a PDF file.');
+});
+
+function setFile(f) {
+  pdfFile = f;
+  document.getElementById('dropLabel').innerHTML = `<strong>${f.name}</strong> &nbsp;·&nbsp; ${(f.size / 1024).toFixed(1)} KB`;
+  dropZone.classList.add('has-file');
+  runBtn.disabled = false;
+}
+
+async function callEndpoint(name, url, file) {
+  const statusEl  = document.getElementById('status-' + name);
+  const bodyEl    = document.getElementById('body-' + name);
+  const latencyEl = document.getElementById('latency-' + name);
+  const fieldName = document.getElementById('fieldName').value.trim() || 'file';
+
+  statusEl.className = 'status-badge s-loading';
+  statusEl.innerHTML = '<span class="spinner"></span>Running';
+  bodyEl.textContent = 'Waiting…';
+
+  const start = Date.now();
+  try {
+    const fd = new FormData();
+    fd.append(fieldName, file);
+
+    const res = await fetch(url, { method: 'POST', body: fd });
+    const elapsed = Date.now() - start;
+    latencies[name] = elapsed;
+    latencyEl.textContent = elapsed + ' ms';
+
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+
+    const ct = res.headers.get('content-type') || '';
+    let data;
+    if (ct.includes('json')) {
+      data = await res.json();
+    } else {
+      const text = await res.text();
+      try { data = JSON.parse(text); } catch { data = text; }
+    }
+
+    statusEl.className = 'status-badge s-success';
+    statusEl.textContent = 'Success';
+    bodyEl.textContent = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+    results[name] = data;
+  } catch (err) {
+    const elapsed = Date.now() - start;
+    latencies[name] = null;
+    latencyEl.textContent = elapsed + ' ms';
+    statusEl.className = 'status-badge s-error';
+    statusEl.textContent = 'Error';
+    bodyEl.textContent = 'Error: ' + err.message;
+    results[name] = null;
+  }
+}
+
+function flattenObj(obj, prefix) {
+  prefix = prefix || '';
+  const out = {};
+  for (const k in obj) {
+    const key = prefix ? prefix + '.' + k : k;
+    if (obj[k] !== null && typeof obj[k] === 'object' && !Array.isArray(obj[k])) {
+      Object.assign(out, flattenObj(obj[k], key));
+    } else {
+      out[key] = Array.isArray(obj[k]) ? JSON.stringify(obj[k]) : String(obj[k] == null ? '' : obj[k]);
+    }
+  }
+  return out;
+}
+
+function buildComparison() {
+  const names = ['pypdf', 'docling', 'langExtract'];
+  const flats = {};
+  const allKeys = {};
+
+  for (const n of names) {
+    if (results[n] && typeof results[n] === 'object') {
+      flats[n] = flattenObj(results[n]);
+      for (const k in flats[n]) allKeys[k] = true;
+    }
+  }
+
+  const fields = Object.keys(allKeys);
+  const tbody = document.getElementById('compareBody');
+
+  if (fields.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:1.5rem;">No JSON fields to compare — check raw responses above.</td></tr>';
+    updateSummary(0, 0);
+    return;
+  }
+
+  let matchCount = 0;
+  tbody.innerHTML = fields.map(field => {
+    const vals = names.map(n => (flats[n] && flats[n][field] != null) ? flats[n][field] : null);
+    const nonEmpty = vals.filter(v => v !== null && v !== '');
+    const allMatch = nonEmpty.length > 1 && nonEmpty.every(v => v === nonEmpty[0]);
+    if (allMatch) matchCount++;
+
+    const matchCell = nonEmpty.length === 0
+      ? '<span style="color:#aaa">—</span>'
+      : allMatch
+        ? '<span class="match">✓ match</span>'
+        : '<span class="diff">✗ diff</span>';
+
+    const cells = vals.map(v => v !== null
+      ? `<td>${escHtml(v)}</td>`
+      : `<td class="empty">—</td>`
+    ).join('');
+
+    return `<tr><td class="field-key">${escHtml(field)}</td>${cells}<td>${matchCell}</td></tr>`;
+  }).join('');
+
+  updateSummary(fields.length, matchCount);
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function updateSummary(totalFields, matchCount) {
+  const names = ['pypdf', 'docling', 'langExtract'];
+  const successCount = names.filter(n => results[n] !== null).length;
+  const validLatencies = names.map(n => latencies[n]).filter(v => v !== null);
+  const fastest = validLatencies.length
+    ? names[['pypdf','docling','langExtract'].map(n => latencies[n]).indexOf(Math.min(...validLatencies))]
+    : '—';
+
+  document.getElementById('m-success').textContent = `${successCount}/3`;
+  document.getElementById('m-fastest').textContent = fastest || '—';
+  document.getElementById('m-fields').textContent = totalFields;
+  document.getElementById('m-matches').textContent = totalFields ? `${matchCount}/${totalFields}` : '—';
+}
+
+async function runTests() {
+  if (!pdfFile) return;
+
+  const urls = {
+    pypdf:   document.getElementById('url-pypdf').value.trim(),
+    docling: document.getElementById('url-docling').value.trim(),
+    langExtract:    document.getElementById('url-langExtract').value.trim(),
+  };
+
+  if (!urls.pypdf && !urls.docling && !urls.langExtract) { alert('Please enter at least one endpoint URL.'); return; }
+
+  results   = { pypdf: null, docling: null, langExtract: null };
+  latencies = { pypdf: null, docling: null, langExtract: null };
+
+  document.getElementById('resultsSection').classList.remove('hidden');
+  runBtn.disabled = true;
+  runBtn.textContent = 'Running…';
+
+  for (const n of ['pypdf', 'docling', 'langExtract']) {
+    document.getElementById('status-' + n).className = 'status-badge s-pending';
+    document.getElementById('status-' + n).textContent = 'Pending';
+    document.getElementById('body-' + n).textContent = '—';
+    document.getElementById('latency-' + n).textContent = '';
+  }
+
+  const tasks = [];
+  if (urls.pypdf)   tasks.push(callEndpoint('pypdf',   urls.pypdf,   pdfFile));
+  if (urls.docling) tasks.push(callEndpoint('docling', urls.docling, pdfFile));
+  if (urls.langExtract)    tasks.push(callEndpoint('langExtract',    urls.langExtract,    pdfFile));
+  await Promise.all(tasks);
+
+  buildComparison();
+  runBtn.disabled = false;
+  runBtn.textContent = 'Run all 3 endpoints';
+}
+
+// ── Exports ──────────────────────────────────────────────────────────────────
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportJSON() {
+  const payload = {
+    timestamp: new Date().toISOString(),
+    pdf: pdfFile?.name,
+    endpoints: {
+      pypdf:   document.getElementById('url-pypdf').value,
+      docling: document.getElementById('url-docling').value,
+      langExtract:    document.getElementById('url-langExtract').value,
+    },
+    latencies_ms: latencies,
+    results,
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), 'invoice_comparison.json', 'application/json');
+}
+
+function exportMarkdown() {
+  const ts = new Date().toISOString();
+  const names = ['pypdf', 'docling', 'langExtract'];
+  let md = `# Invoice extractor comparison\n\n`;
+  md += `**Date:** ${ts}  \n**PDF:** ${pdfFile?.name || 'unknown'}\n\n`;
+
+  md += `## Summary\n\n`;
+  md += `| Method | Status | Latency |\n|---|---|---|\n`;
+  for (const n of names) {
+    const ok = results[n] !== null ? '✅ Success' : '❌ Error';
+    const lat = latencies[n] != null ? latencies[n] + ' ms' : '—';
+    md += `| ${n} | ${ok} | ${lat} |\n`;
+  }
+  md += '\n';
+
+  md += `## Raw responses\n\n`;
+  for (const n of names) {
+    md += `### ${n}\n\`\`\`json\n${results[n] ? JSON.stringify(results[n], null, 2) : 'No response / error'}\n\`\`\`\n\n`;
+  }
+
+  const flats = {};
+  const allKeys = {};
+  for (const n of names) {
+    if (results[n] && typeof results[n] === 'object') {
+      flats[n] = flattenObj(results[n]);
+      for (const k in flats[n]) allKeys[k] = true;
+    }
+  }
+  const fields = Object.keys(allKeys);
+  if (fields.length > 0) {
+    md += `## Field comparison\n\n`;
+    md += `| Field | pypdf | docling | langExtract | Match |\n|---|---|---|---|---|\n`;
+    for (const f of fields) {
+      const vals = names.map(n => flats[n]?.[f] ?? '—');
+      const nonEmpty = vals.filter(v => v !== '—');
+      const match = nonEmpty.length > 1 && nonEmpty.every(v => v === nonEmpty[0]) ? '✓' : '✗';
+      md += `| \`${f}\` | ${vals.join(' | ')} | ${match} |\n`;
+    }
+  }
+
+  downloadBlob(md, 'invoice_comparison.md', 'text/markdown');
+}
+
+function exportCSV() {
+  const names = ['pypdf', 'docling', 'langExtract'];
+  const flats = {};
+  const allKeys = {};
+  for (const n of names) {
+    if (results[n] && typeof results[n] === 'object') {
+      flats[n] = flattenObj(results[n]);
+      for (const k in flats[n]) allKeys[k] = true;
+    }
+  }
+  const fields = Object.keys(allKeys);
+  if (!fields.length) { alert('No structured data to export as CSV.'); return; }
+
+  const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+  let csv = ['field', ...names, 'match'].join(',') + '\n';
+  for (const f of fields) {
+    const vals = names.map(n => flats[n]?.[f] ?? '');
+    const nonEmpty = vals.filter(v => v !== '');
+    const match = nonEmpty.length > 1 && nonEmpty.every(v => v === nonEmpty[0]) ? 'yes' : 'no';
+    csv += [esc(f), ...vals.map(esc), match].join(',') + '\n';
+  }
+  downloadBlob(csv, 'invoice_comparison.csv', 'text/csv');
+}
+</script>
+</body>
+</html>

@@ -16,19 +16,64 @@ Brand/Manufacturer Name Association:
 Some invoices list brand or manufacturer names separately from product descriptions — \
 for example in a sidebar, left column, or as standalone labels above each item row. \
 When you detect this pattern, associate each brand name with its corresponding product \
-and include it in the title and description. The brands typically appear in the same \
-order as the products they correspond to within each section.
+in the description. Brands typically appear in the same order as the products they \
+correspond to within each section.
 
-Important: distinguish between the merchant (the company issuing the invoice) and \
-product brands (the manufacturers of individual items). The merchant name should NOT \
-be prepended to product titles. Only include a brand in the title when it is the \
-actual manufacturer of that specific product and is distinct from the merchant.
+Distinguish between the merchant (the company issuing the invoice) and product brands \
+(the manufacturers of individual items). The merchant name should NOT be prepended to \
+product descriptions. Only include a brand when it is the actual manufacturer of that \
+specific product and is distinct from the merchant.
+
+Line item fields — how to populate them:
+- "title": A short identifying label for the line.
+  - If the invoice has a dedicated column for a usage, purpose, or location label \
+    (separate from the product description), use that value as the title.
+  - Otherwise, use the product/service name as the title.
+  - The title must NOT contain the SKU/part number.
+- "description": The full textual description of the product as shown on the invoice, \
+  including brand, model, specs, and any notes. This is the complete product-identifying text.
+- "sku": The part number or SKU code when present. SKUs are typically \
+  short uppercase alphanumeric tokens with hyphens or slashes (e.g., AB-123, \
+  XYZ-4-WH, SM-F968UZKAXAA, CW-1/WH). Extract the SKU even when it appears \
+  embedded inside the product description rather than as a separate column — \
+  scan the description for a distinct alphanumeric-with-hyphens token and \
+  move it into the "sku" field. Null if no such code is present.
+- "quantity", "unitPrice", "total": The numeric values from the invoice.
+- "room": See Section Grouping below.
 
 Room/Section Grouping:
 If the invoice organizes items by room, area, category, or section, extract the \
-section name for each item in the "room" field. Items from different sections must \
-be listed separately even if they are identical products. Do not consolidate or \
-deduplicate items across sections. If the invoice has no sections, set room to null.
+section name for each item in the "room" field. Each line item belongs to the section \
+header shown directly above it in the original document flow — not to headers that \
+appear listed out of sequence due to layout quirks. If the invoice has no sections, \
+set room to null.
+
+Normalize the room value to the leaf/most-specific portion of the header only. If \
+the source shows a path-like or hierarchical label (for example "All Areas > Main \
+Floor > Kitchen" or "All Areas > Location 2"), keep only the final segment \
+("Kitchen", "Location 2"). Strip any leading breadcrumb prefixes like "All Areas >", \
+"All Sections >", "Summary >", etc., regardless of the separator used (>, /, |, —).
+
+If the same section applies to a block of items (for example a section header \
+appears once, then several items follow, then the header repeats as part of a \
+table continuation or on the next page), carry that section forward to every item \
+in the block until a different section header appears. Do NOT output null for \
+items that clearly sit inside a section just because the header is not immediately \
+adjacent to the item's row.
+
+Items from different sections must be listed separately even if they are identical \
+products. Do not consolidate or deduplicate items across sections.
+
+Only use section names that literally appear in the document. Do NOT invent, \
+extrapolate, or continue a numbering pattern (e.g., if you see "Location 1" \
+through "Location 44" in the source, do not output "Location 45" or beyond). \
+If an item has no clearly associated section header, set room to null rather \
+than guessing.
+
+Completeness:
+If the invoice has explicit line numbers (1, 2, 3, ...), every number in that \
+sequence represents one line item. Ensure every line number present in the \
+source is represented in your output — do not skip or merge numbered rows.
 
 What counts as a line item:
 - Only extract items that represent actual purchased products or services.

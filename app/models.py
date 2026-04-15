@@ -24,12 +24,27 @@ class MerchantInfo(BaseModel):
 
 
 class LineItem(BaseModel):
-    title: Optional[str] = Field(None, description="Short product or service name, MUST include brand/manufacturer name")
-    description: Optional[str] = Field(None, description="Full description text including brand name")
+    title: Optional[str] = Field(
+        None,
+        description="Short identifying label for this line item. If the invoice has a dedicated name or usage column, "
+                    "use that. Otherwise use the product name. Should NOT include SKU."
+    )
+    description: Optional[str] = Field(
+        None,
+        description="Full description text as shown on the invoice, including product details, specs, or notes."
+    )
+    sku: Optional[str] = Field(
+        None,
+        description="Part number or SKU code if present; otherwise null."
+    )
     quantity: Optional[float] = Field(None, description="Quantity purchased")
     unitPrice: Optional[float] = Field(None, description="Price per unit")
     total: Optional[float] = Field(None, description="Line item total amount")
-    room: Optional[str] = Field(None, description="Room or section where this item belongs, e.g. 'Family Room', 'Kitchen'")
+    room: Optional[str] = Field(
+        None,
+        description="Room, area, or section where this item belongs, matching the section header "
+                    "under which the line item appears. Null if the invoice has no sections."
+    )
 
 
 class InvoiceSummary(BaseModel):

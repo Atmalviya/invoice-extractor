@@ -14,6 +14,7 @@ class Settings:
     llm_model: str
     max_vision_pages: int
     text_sufficiency_threshold: int
+    langextract_model_id: str
 
 
 def get_settings() -> Settings:
@@ -31,4 +32,5 @@ def get_settings() -> Settings:
         llm_model=os.getenv("LLM_MODEL", default_model),
         max_vision_pages=int(os.getenv("MAX_VISION_PAGES", "10")),
         text_sufficiency_threshold=int(os.getenv("TEXT_SUFFICIENCY_THRESHOLD", "100")),
+        langextract_model_id=os.getenv("LANGEXTRACT_MODEL_ID", "gpt-4o-mini"),
     )
