@@ -1,0 +1,861 @@
+{
+    "customer": {
+        "name": "Kinesh Changela",
+        "address": {
+            "streetAddress": "4545 Hunterston Lane",
+            "city": "Jacksonville",
+            "state": "FL",
+            "postalCode": "32224",
+            "country": null
+        },
+        "email": "kinooo2002@gmail.com",
+        "phone": "(516) 582-8772"
+    },
+    "lineItems": [
+        {
+            "title": "Triple 8\" High-Resolution Hybrid Subwoofer",
+            "description": "Triple 8\" High-Resolution Hybrid Subwoofer H x W x D = 13.5\" x 13.2\" x 13.2\"",
+            "quantity": 1.0,
+            "unitPrice": 1399.99,
+            "total": 1399.99
+        },
+        {
+            "title": "Subwoofer 2.0M (Red/Black) 1/PKG",
+            "description": "Subwoofer 2.0M (Red/Black) 1/PKG",
+            "quantity": 1.0,
+            "unitPrice": 139.95,
+            "total": 139.95
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "8K Audio/Video Receiver",
+            "description": "8K Audio/Video Receiver",
+            "quantity": 1.0,
+            "unitPrice": 1899.99,
+            "total": 1899.99
+        },
+        {
+            "title": "3m Cinnamon High-Speed HDMI Cable",
+            "description": "3m Cinnamon High-Speed HDMI Cable",
+            "quantity": 1.0,
+            "unitPrice": 309.95,
+            "total": 309.95
+        },
+        {
+            "title": "Apple TV, Roku, or Amazon Streaming player",
+            "description": "Customer bringing a ROKU Player",
+            "quantity": 1.0,
+            "unitPrice": 0.0,
+            "total": 0.0
+        },
+        {
+            "title": "1.5M 48G HDMI",
+            "description": "1.5M 48G HDMI",
+            "quantity": 1.0,
+            "unitPrice": 229.95,
+            "total": 229.95
+        },
+        {
+            "title": "PORT - Streaming Music Player",
+            "description": "PORT - Streaming Music Player",
+            "quantity": 1.0,
+            "unitPrice": 499.0,
+            "total": 499.0
+        },
+        {
+            "title": "1.5M RCA-RCA",
+            "description": "1.5M RCA-RCA",
+            "quantity": 1.0,
+            "unitPrice": 162.45,
+            "total": 162.45
+        },
+        {
+            "title": "Control4 Core 1 Hub & Controller",
+            "description": "Control4 Core 1 Hub & Controller",
+            "quantity": 1.0,
+            "unitPrice": 999.99,
+            "total": 999.99
+        },
+        {
+            "title": "Halo Touch Remote - Black",
+            "description": "Halo Touch Remote - Black",
+            "quantity": 1.0,
+            "unitPrice": 999.99,
+            "total": 999.99
+        },
+        {
+            "title": "1.5M 48G HDMI",
+            "description": "1.5M 48G HDMI",
+            "quantity": 1.0,
+            "unitPrice": 229.95,
+            "total": 229.95
+        },
+        {
+            "title": "8-port Network Switch",
+            "description": "8-port Network Switch",
+            "quantity": 1.0,
+            "unitPrice": 69.95,
+            "total": 69.95
+        },
+        {
+            "title": "Cat6 Ethernet Patch Cable - 5 ft (Blue)",
+            "description": "Cat6 Ethernet Patch Cable - 5 ft (Blue)",
+            "quantity": 8.0,
+            "unitPrice": 5.99,
+            "total": 47.92
+        },
+        {
+            "title": "IP Power Conditioner - 6 Individually Controlled & Metered Outlets",
+            "description": "IP Power Conditioner - 6 Individually Controlled & Metered Outlets",
+            "quantity": 1.0,
+            "unitPrice": 649.99,
+            "total": 649.99
+        },
+        {
+            "title": "10 ft Male Power Extension Cord",
+            "description": "10 ft Male Power Extension Cord To connect the TV to the power conditioner",
+            "quantity": 1.0,
+            "unitPrice": 63.99,
+            "total": 63.99
+        },
+        {
+            "title": "AMP",
+            "description": "AMP",
+            "quantity": 1.0,
+            "unitPrice": 799.0,
+            "total": 799.0
+        },
+        {
+            "title": "Tilt Mount for 40-80\" Displays",
+            "description": "Tilt Mount for 40-80\" Displays - Mounts 0.7\" off the wall for an ultra-sleek look.",
+            "quantity": 1.0,
+            "unitPrice": 297.06,
+            "total": 297.06
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "description": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 5.99,
+            "total": 5.99
+        },
+        {
+            "title": "Medium Single Arm Articulating Mount",
+            "description": "Medium Single Arm Articulating Mount | 24\" - 55\" Televisions",
+            "quantity": 1.0,
+            "unitPrice": 279.99,
+            "total": 279.99
+        },
+        {
+            "title": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "description": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 7.99,
+            "total": 7.99
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "Weatherproof Dual Arm Articulating Mount for 42\"-75\" Large Displays (Black)",
+            "description": "Weatherproof Dual Arm Articulating Mount for 42\"-75\" Large Displays (Black)",
+            "quantity": 1.0,
+            "unitPrice": 454.95,
+            "total": 454.95
+        },
+        {
+            "title": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "description": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 7.99,
+            "total": 7.99
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "Speaker selector for up to 4 pairs of speakers",
+            "description": "Speaker selector for up to 4 pairs of speakers with automatic impedance protection",
+            "quantity": 1.0,
+            "unitPrice": 140.0,
+            "total": 140.0
+        },
+        {
+            "title": "eARC Extender Kit",
+            "description": "eARC Extender Kit - Sends audio from TV back to the amplifier from the AV Rack",
+            "quantity": 1.0,
+            "unitPrice": 609.0,
+            "total": 609.0
+        },
+        {
+            "title": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "description": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "quantity": 2.0,
+            "unitPrice": 129.95,
+            "total": 259.9
+        },
+        {
+            "title": "Weatherproof Tilt Wall Mount for 55\"-90\" Outdoor TVs",
+            "description": "Weatherproof Tilt Wall Mount for 55\"-90\" Outdoor TVs",
+            "quantity": 1.0,
+            "unitPrice": 289.95,
+            "total": 289.95
+        },
+        {
+            "title": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "description": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 5.99,
+            "total": 5.99
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "eARC Extender Kit",
+            "description": "eARC Extender Kit - Sends audio from TV back to the amplifier from the AV Rack",
+            "quantity": 1.0,
+            "unitPrice": 609.0,
+            "total": 609.0
+        },
+        {
+            "title": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "description": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "quantity": 2.0,
+            "unitPrice": 129.95,
+            "total": 259.9
+        },
+        {
+            "title": "Acoustic Landscape™ System",
+            "description": "Acoustic Landscape™ System with (6) Speakers, (2) Subwoofers, and a DSP amplifier 5-Year Warranty",
+            "quantity": 1.0,
+            "unitPrice": 5999.99,
+            "total": 5999.99
+        },
+        {
+            "title": "12-Gauge 4-Conductor Direct Burial Speaker Wire",
+            "description": "12-Gauge 4-Conductor Direct Burial Speaker Wire (up to 250')",
+            "quantity": 1.0,
+            "unitPrice": 580.0,
+            "total": 580.0
+        },
+        {
+            "title": "Miscellaneous parts needed for custom installation",
+            "description": "Miscellaneous parts needed for custom installation",
+            "quantity": 1.0,
+            "unitPrice": 274.63,
+            "total": 274.63
+        },
+        {
+            "title": "PORT - Streaming Music Player",
+            "description": "PORT - Streaming Music Player",
+            "quantity": 1.0,
+            "unitPrice": 499.0,
+            "total": 499.0
+        },
+        {
+            "title": "1.5M RCA-RCA",
+            "description": "1.5M RCA-RCA",
+            "quantity": 1.0,
+            "unitPrice": 162.45,
+            "total": 162.45
+        },
+        {
+            "title": "Tilt Mount | 49\"-90\" Televisions",
+            "description": "Tilt Mount | 49\"-90\" Televisions",
+            "quantity": 1.0,
+            "unitPrice": 285.99,
+            "total": 285.99
+        },
+        {
+            "title": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "description": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 5.99,
+            "total": 5.99
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "description": "Wirepath Cat6 Ethernet Patch Cable - 5 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 5.99,
+            "total": 5.99
+        },
+        {
+            "title": "Mounted Power Conditioner, 4-Outlets",
+            "description": "Mounted Power Conditioner, 4-Outlets - 2160J, EMI/RFI Filtration, Coax, Ethernet",
+            "quantity": 1.0,
+            "unitPrice": 179.99,
+            "total": 179.99
+        },
+        {
+            "title": "eARC Extender Kit",
+            "description": "eARC Extender Kit - Sends audio from TV back to the amplifier from the AV Rack",
+            "quantity": 1.0,
+            "unitPrice": 609.0,
+            "total": 609.0
+        },
+        {
+            "title": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "description": "1.5m 8K-10K 48Gbps HDMI Cable - Black/Green",
+            "quantity": 2.0,
+            "unitPrice": 129.95,
+            "total": 259.9
+        },
+        {
+            "title": "130\" 16:9 Acoustically Transparent Tiburon G4 Projector Screen",
+            "description": "130\" 16:9 Acoustically Transparent Tiburon G4 Projector Screen",
+            "quantity": 1.0,
+            "unitPrice": 4263.59,
+            "total": 4263.59
+        },
+        {
+            "title": "EPSON EpiqVision Ultra LS800B Projector, Black",
+            "description": "EPSON EpiqVision Ultra LS800B Projector, Black",
+            "quantity": 1.0,
+            "unitPrice": 3799.99,
+            "total": 3799.99
+        },
+        {
+            "title": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "description": "Cat6 Ethernet Patch Cable - 7 ft (Black)",
+            "quantity": 1.0,
+            "unitPrice": 7.99,
+            "total": 7.99
+        },
+        {
+            "title": "10m High-Speed HDMI Cable",
+            "description": "10m High-Speed HDMI Cable",
+            "quantity": 1.0,
+            "unitPrice": 569.95,
+            "total": 569.95
+        },
+        {
+            "title": "IP Power Conditioner (Compact) with OvrC Home",
+            "description": "IP Power Conditioner (Compact) with OvrC Home - 3 Controlled Outlets",
+            "quantity": 1.0,
+            "unitPrice": 449.99,
+            "total": 449.99
+        },
+        {
+            "title": "Cabinet for integrated Epson LS800 Projector - Black Oak",
+            "description": "Cabinet for integrated Epson LS800 Projector - Black Oak",
+            "quantity": 1.0,
+            "unitPrice": 3799.0,
+            "total": 3799.0
+        },
+        {
+            "title": "Stiletto Feet, Set of 8- Black",
+            "description": "Stiletto Feet, Set of 8- Black - adds 6\" of height to your Salamander Designs Cabinet",
+            "quantity": 1.0,
+            "unitPrice": 319.0,
+            "total": 319.0
+        },
+        {
+            "title": "Receiver - 200W per channel, 8K, Dolby Atmos, IMAX, Dirac Live, Pre outs for Atmos speakers, ESS 9028 DAC",
+            "description": "Receiver - 200W per channel, 8K, Dolby Atmos, IMAX, Dirac Live, Pre outs for Atmos speakers, ESS 9028 DAC",
+            "quantity": 1.0,
+            "unitPrice": 7499.0,
+            "total": 7499.0
+        },
+        {
+            "title": "Rack mount kit for receivers",
+            "description": "Rack mount kit for receivers",
+            "quantity": 1.0,
+            "unitPrice": 80.0,
+            "total": 80.0
+        },
+        {
+            "title": "1.5m 4K-8K-10K 48Gbps HDMI Cable - Gray/Black",
+            "description": "1.5m 4K-8K-10K 48Gbps HDMI Cable - Gray/Black",
+            "quantity": 2.0,
+            "unitPrice": 399.95,
+            "total": 799.9
+        },
+        {
+            "title": "4-Channel Home Theater Amplifier",
+            "description": "4-Channel Home Theater Amplifier",
+            "quantity": 1.0,
+            "unitPrice": 2769.0,
+            "total": 2769.0
+        },
+        {
+            "title": "Rack mount kit power amp",
+            "description": "Rack mount kit power amp",
+            "quantity": 3.0,
+            "unitPrice": 79.0,
+            "total": 237.0
+        },
+        {
+            "title": "RCA to RCA Audio Cable - Yukon Series 1M /Single",
+            "description": "RCA to RCA Audio Cable - Yukon Series 1M /Single",
+            "quantity": 4.0,
+            "unitPrice": 297.5,
+            "total": 1190.0
+        },
+        {
+            "title": "High-Current Line Conditioner for Amplifiers and High-End Electronics",
+            "description": "High-Current Line Conditioner for Amplifiers and High-End Electronics",
+            "quantity": 1.0,
+            "unitPrice": 849.95,
+            "total": 849.95
+        },
+        {
+            "title": "12\" Cinema Subwoofer",
+            "description": "12\" Cinema Subwoofer",
+            "quantity": 2.0,
+            "unitPrice": 1599.99,
+            "total": 3199.98
+        },
+        {
+            "title": "Acoustic Isolation Platform for Subwoofers",
+            "description": "Acoustic Isolation Platform for Subwoofers",
+            "quantity": 2.0,
+            "unitPrice": 159.95,
+            "total": 319.9
+        },
+        {
+            "title": "Subwoofer 2.0M (Red/Black) 1/PKG",
+            "description": "Subwoofer 2.0M (Red/Black) 1/PKG",
+            "quantity": 2.0,
+            "unitPrice": 139.95,
+            "total": 279.9
+        },
+        {
+            "title": "Power Conditioner - 2 Outlets",
+            "description": "Power Conditioner - 2 Outlets",
+            "quantity": 2.0,
+            "unitPrice": 124.99,
+            "total": 249.98
+        },
+        {
+            "title": "Control4 Halo Touch Remote - Black",
+            "description": "Control4 Halo Touch Remote - Black",
+            "quantity": 1.0,
+            "unitPrice": 999.99,
+            "total": 999.99
+        },
+        {
+            "title": "Custom sound absorption and Diffusion tile package for the Changela Family Theater Room",
+            "description": "Custom sound absorption and Diffusion tile package for the Changela Family Theater Room Valley CS Sound Tiles in Anthracite Grey for the ceiling Komodo CS Sound Tiles for the Back Wall in Bronze",
+            "quantity": 1.0,
+            "unitPrice": 9976.0,
+            "total": 9976.0
+        },
+        {
+            "title": "Custom Octane Theater Seating - 3 Rows",
+            "description": "Custom Octane Theater Seating - 3 Rows",
+            "quantity": 1.0,
+            "unitPrice": 22705.0,
+            "total": 22705.0
+        },
+        {
+            "title": "Swivel Tray Table for Theater Seating",
+            "description": "Swivel Tray Table for Theater Seating",
+            "quantity": 4.0,
+            "unitPrice": 59.0,
+            "total": 236.0
+        },
+        {
+            "title": "Custom Shade Living Room Sliding Door - Left Half",
+            "description": "Custom Shade Living Room Sliding Door - Left Half",
+            "quantity": 1.0,
+            "unitPrice": 2068.28,
+            "total": 2068.28
+        },
+        {
+            "title": "Custom Shade Living Room Sliding Door - Right Half",
+            "description": "Custom Shade Living Room Sliding Door - Right Half",
+            "quantity": 1.0,
+            "unitPrice": 2077.24,
+            "total": 2077.24
+        },
+        {
+            "title": "Custom Shade Dining Room Sliding Door - Left and Center Sections (Coupled)",
+            "description": "Custom Shade Dining Room Sliding Door - Left and Center Sections (Coupled)",
+            "quantity": 1.0,
+            "unitPrice": 2759.94,
+            "total": 2759.94
+        },
+        {
+            "title": "Custom Shade Dining Room Sliding Door - Right Section (Door)",
+            "description": "Custom Shade Dining Room Sliding Door - Right Section (Door)",
+            "quantity": 1.0,
+            "unitPrice": 1818.23,
+            "total": 1818.23
+        },
+        {
+            "title": "Custom Shade Master Bedroom Sliding Door",
+            "description": "Custom Shade Master Bedroom Sliding Door",
+            "quantity": 1.0,
+            "unitPrice": 4154.41,
+            "total": 4154.41
+        },
+        {
+            "title": "Custom Shade Daughter 1 Bedroom Sliding Door",
+            "description": "Custom Shade Daughter 1 Bedroom Sliding Door",
+            "quantity": 1.0,
+            "unitPrice": 2604.92,
+            "total": 2604.92
+        },
+        {
+            "title": "Custom Shade Daughter 2 Bedroom Sliding Door",
+            "description": "Custom Shade Daughter 2 Bedroom Sliding Door",
+            "quantity": 1.0,
+            "unitPrice": 2604.92,
+            "total": 2604.92
+        },
+        {
+            "title": "Custom Shade Sitting Room - Far Left Window",
+            "description": "Custom Shade Sitting Room - Far Left Window",
+            "quantity": 1.0,
+            "unitPrice": 1475.42,
+            "total": 1475.42
+        },
+        {
+            "title": "Custom Shade Sitting Room - Center Left Window",
+            "description": "Custom Shade Sitting Room - Center Left Window",
+            "quantity": 1.0,
+            "unitPrice": 1475.42,
+            "total": 1475.42
+        },
+        {
+            "title": "Custom Shade Sitting Room - Center Right Window",
+            "description": "Custom Shade Sitting Room - Center Right Window",
+            "quantity": 1.0,
+            "unitPrice": 1475.42,
+            "total": 1475.42
+        },
+        {
+            "title": "Custom Shade Sitting Room - Far Right Window",
+            "description": "Custom Shade Sitting Room - Far Right Window",
+            "quantity": 1.0,
+            "unitPrice": 1475.42,
+            "total": 1475.42
+        },
+        {
+            "title": "35V Power Supply for Lutron Shades",
+            "description": "35V Power Supply for Lutron Shades",
+            "quantity": 11.0,
+            "unitPrice": 269.0,
+            "total": 2959.0
+        },
+        {
+            "title": "PRO BRIDGE",
+            "description": "PRO BRIDGE",
+            "quantity": 1.0,
+            "unitPrice": 180.0,
+            "total": 180.0
+        },
+        {
+            "title": "Signal Repeater / Range Extender",
+            "description": "Signal Repeater / Range Extender",
+            "quantity": 3.0,
+            "unitPrice": 110.0,
+            "total": 330.0
+        },
+        {
+            "title": "IP Vertical Power Strip & Conditioner - 12 Individually Controlled Outlets",
+            "description": "IP Vertical Power Strip & Conditioner - 12 Individually Controlled Outlets",
+            "quantity": 1.0,
+            "unitPrice": 1059.99,
+            "total": 1059.99
+        },
+        {
+            "title": "Freight Shipping and Delivery",
+            "description": "Freight Shipping and Delivery",
+            "quantity": 1.0,
+            "unitPrice": 2047.67,
+            "total": 2047.67
+        },
+        {
+            "title": "IQ PRO HARDWIRED/WIRELESS - METAL CABINET",
+            "description": "IQ PRO HARDWIRED/WIRELESS - METAL CABINET",
+            "quantity": 1.0,
+            "unitPrice": 1199.99,
+            "total": 1199.99
+        },
+        {
+            "title": "POWERG HARDWIRED CONVERTER 915MHZ",
+            "description": "POWERG HARDWIRED CONVERTER 915MHZ",
+            "quantity": 1.0,
+            "unitPrice": 303.43,
+            "total": 303.43
+        },
+        {
+            "title": "X 12V4Ah recharge sealed lead acid Bat",
+            "description": "X 12V4Ah recharge sealed lead acid Bat",
+            "quantity": 1.0,
+            "unitPrice": 55.14,
+            "total": 55.14
+        },
+        {
+            "title": "MAIN TOUCHSCREEN SECURITY SYSTEM CONTROLLER",
+            "description": "MAIN TOUCHSCREEN SECURITY SYSTEM CONTROLLER",
+            "quantity": 1.0,
+            "unitPrice": 1132.43,
+            "total": 1132.43
+        },
+        {
+            "title": "SECURITY SYSTEM SECONDARY TOUCHSCREEN",
+            "description": "SECURITY SYSTEM SECONDARY TOUCHSCREEN",
+            "quantity": 1.0,
+            "unitPrice": 499.99,
+            "total": 499.99
+        },
+        {
+            "title": "Wired PIR Motion Detector",
+            "description": "Wired PIR Motion Detector",
+            "quantity": 3.0,
+            "unitPrice": 29.99,
+            "total": 89.97
+        },
+        {
+            "title": "WIRELESS GLASS BREAK",
+            "description": "WIRELESS GLASS BREAK",
+            "quantity": 3.0,
+            "unitPrice": 99.99,
+            "total": 299.97
+        },
+        {
+            "title": "Smoke Detector and CO Detector Audio Detector",
+            "description": "Smoke Detector and CO Detector Audio Detector Ties the Builder Grade Smoke and Carbon Detectors to the security monitoring service",
+            "quantity": 3.0,
+            "unitPrice": 150.0,
+            "total": 450.0
+        },
+        {
+            "title": "24/7 Police monitoring service with Alarm.com access",
+            "description": "24/7 Police monitoring service with Alarm.com access",
+            "quantity": 1.0,
+            "unitPrice": 49.99,
+            "total": 49.99
+        },
+        {
+            "title": "Weatherproof 4K HD PoE Surveillance Camera Location",
+            "description": "Weatherproof 4K HD PoE Surveillance Camera Location",
+            "quantity": 8.0,
+            "unitPrice": 399.0,
+            "total": 3192.0
+        },
+        {
+            "title": "Weather-proof, 4K Pan-Tilt-Zoom (PTZ) camera with Smart Detections and a two-way audio",
+            "description": "Weather-proof, 4K Pan-Tilt-Zoom (PTZ) camera with Smart Detections and a two-way audio",
+            "quantity": 1.0,
+            "unitPrice": 799.0,
+            "total": 799.0
+        },
+        {
+            "title": "NVR, Hard Drives, Power Supplies, Network Viewers, cables and connectors",
+            "description": "NVR, Hard Drives, Power Supplies, Network Viewers, cables and connectors",
+            "quantity": 1.0,
+            "unitPrice": 4799.0,
+            "total": 4799.0
+        },
+        {
+            "title": "2-Module Touch Keypad Surface Door Station - Black",
+            "description": "2-Module Touch Keypad Surface Door Station - Black",
+            "quantity": 1.0,
+            "unitPrice": 2454.95,
+            "total": 2454.95
+        },
+        {
+            "title": "Control4 DS2 I/O Module",
+            "description": "Control4 DS2 I/O Module",
+            "quantity": 1.0,
+            "unitPrice": 120.24,
+            "total": 120.24
+        },
+        {
+            "title": "Control4 DS2 Security Relay",
+            "description": "Control4 DS2 Security Relay",
+            "quantity": 1.0,
+            "unitPrice": 291.37,
+            "total": 291.37
+        },
+        {
+            "title": "Control4 Security Tamper Switch",
+            "description": "Control4 Security Tamper Switch",
+            "quantity": 1.0,
+            "unitPrice": 115.62,
+            "total": 115.62
+        },
+        {
+            "title": "Control4 Backplate 2-Modules",
+            "description": "Control4 Backplate 2-Modules",
+            "quantity": 1.0,
+            "unitPrice": 87.87,
+            "total": 87.87
+        },
+        {
+            "title": "PREMIUM WIFI AND NETWORKING PACKAGE",
+            "description": "PREMIUM WIFI AND NETWORKING PACKAGE - INCLUDES (4) WIFI 7 ACCESS POINTS, 48-PORT POE SWITCH, WIFI CONTROLLER, 48-PORT GB SWITCH AND INSTALLATION",
+            "quantity": 1.0,
+            "unitPrice": 8273.76,
+            "total": 8273.76
+        },
+        {
+            "title": "ADD ADDITIONAL ACCESS POINT",
+            "description": "ADD ADDITIONAL ACCESS POINT (Wi-Fi package must be selected in addition to this option)",
+            "quantity": 8.0,
+            "unitPrice": 399.0,
+            "total": 3192.0
+        },
+        {
+            "title": "Equipment Rack System with DC Fans - 24\" Depth - 42U",
+            "description": "Equipment Rack System with DC Fans - 24\" Depth - 42U",
+            "quantity": 1.0,
+            "unitPrice": 2299.99,
+            "total": 2299.99
+        },
+        {
+            "title": "ANODIZED SONOS AMP CUSTOM RACK SHELF",
+            "description": "ANODIZED SONOS AMP CUSTOM RACK SHELF - Holds (4) Sonos Amps",
+            "quantity": 2.0,
+            "unitPrice": 331.0,
+            "total": 662.0
+        },
+        {
+            "title": "RACK MOUNT 48-PORT RJ-45 CAT 6 PATCH PANEL (BLACK)",
+            "description": "RACK MOUNT 48-PORT RJ-45 CAT 6 PATCH PANEL (BLACK)",
+            "quantity": 2.0,
+            "unitPrice": 389.99,
+            "total": 779.98
+        },
+        {
+            "title": "Lockable Rack Drawer - 3U",
+            "description": "Lockable Rack Drawer - 3U",
+            "quantity": 1.0,
+            "unitPrice": 269.99,
+            "total": 269.99
+        },
+        {
+            "title": "Rack Screws",
+            "description": "Rack Screws",
+            "quantity": 1.0,
+            "unitPrice": 69.99,
+            "total": 69.99
+        },
+        {
+            "title": "IP Vertical Power Strip & Conditioner - 12 Individually Controlled Outlets",
+            "description": "IP Vertical Power Strip & Conditioner - 12 Individually Controlled Outlets",
+            "quantity": 2.0,
+            "unitPrice": 1059.99,
+            "total": 2119.98
+        },
+        {
+            "title": "WattBox UPS Battery Pack for IP Power Conditioners - 1500 VA",
+            "description": "WattBox UPS Battery Pack for IP Power Conditioners - 1500 VA",
+            "quantity": 1.0,
+            "unitPrice": 1671.99,
+            "total": 1671.99
+        },
+        {
+            "title": "Core 5 Hub & Controller",
+            "description": "Core 5 Hub & Controller",
+            "quantity": 1.0,
+            "unitPrice": 3599.99,
+            "total": 3599.99
+        },
+        {
+            "title": "Wiz Lighting Control Driver",
+            "description": "Wiz Lighting Control Driver",
+            "quantity": 1.0,
+            "unitPrice": 300.0,
+            "total": 300.0
+        },
+        {
+            "title": "Automation Hub for integration with Control4",
+            "description": "Automation Hub for integration with Control4 For Lanai Screens",
+            "quantity": 1.0,
+            "unitPrice": 599.99,
+            "total": 599.99
+        },
+        {
+            "title": "Cat6 Ethernet Patch Cable - 5 ft (Blue)",
+            "description": "Cat6 Ethernet Patch Cable - 5 ft (Blue)",
+            "quantity": 1.0,
+            "unitPrice": 5.99,
+            "total": 5.99
+        },
+        {
+            "title": "1.5M 48G HDMI",
+            "description": "1.5M 48G HDMI",
+            "quantity": 3.0,
+            "unitPrice": 229.95,
+            "total": 689.85
+        },
+        {
+            "title": "1.5m Digital Coax Cinnamon Series Audio Cable",
+            "description": "1.5m Digital Coax Cinnamon Series Audio Cable",
+            "quantity": 1.0,
+            "unitPrice": 139.95,
+            "total": 139.95
+        },
+        {
+            "title": "Miscellaneous parts needed for custom installation",
+            "description": "Miscellaneous parts needed for custom installation",
+            "quantity": 1.0,
+            "unitPrice": 783.65,
+            "total": 783.65
+        },
+        {
+            "title": "IP Power Conditioner and OvrC UPS/Battery Backup Kit - 12 Metered & Controllable Outlets - 1500 VA",
+            "description": "IP Power Conditioner and OvrC UPS/Battery Backup Kit - 12 Metered & Controllable Outlets - 1500 VA",
+            "quantity": 1.0,
+            "unitPrice": 2499.99,
+            "total": 2499.99
+        }
+    ],
+    "summary": {
+        "subtotal": 237636.08,
+        "discount": 2824.92,
+        "tax": 12570.46,
+        "grandTotal": 250206.54,
+        "balanceDue": 0.0,
+        "purchaseDate": null
+    },
+    "merchant": {
+        "name": "Five Smooth Stones Audio & Video",
+        "address": {
+            "streetAddress": "5269 Hood Road",
+            "city": "Jacksonville",
+            "state": "FL",
+            "postalCode": "32257",
+            "country": null
+        }
+    },
+    "extractionMethod": "text"
+}
